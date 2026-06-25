@@ -1,4 +1,4 @@
-squads = {
+six_nations_squads = {
     "France": [
         {"name": "Thomas Ramos", "position": "Fullback", "attacking": 93, "defending": 82},
         {"name": "Damian Penaud", "position": "Wing", "attacking": 96, "defending": 80},

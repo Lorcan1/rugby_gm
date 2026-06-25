@@ -15,17 +15,18 @@ def create_tables(conn):
             round INTEGER,
             home_team TEXT,
             away_team TEXT,
-            home_tries INTEGER,
-            away_tries INTEGER
+            home_score INTEGER,
+            away_score INTEGER
         )
     """)
 
     cursor.execute("""
-        CREATE TABLE IF NOT EXISTS try_scorers (
+        CREATE TABLE IF NOT EXISTS scorers (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             result_id INTEGER,
             player_name TEXT,
             team TEXT,
+            score_type TEXT
             FOREIGN KEY (result_id) REFERENCES results(id)
         )
     """)
