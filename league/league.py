@@ -1,10 +1,11 @@
 from players import Players
 from match_engine import MatchEngine
+from sql import SQL
 
 class League():
-    def __init__(self, name, teams, conn=None):
+    def __init__(self, name, teams):
         self.name = name
-        self.conn = conn
+        self.sql = SQL()
         self.teams = self.create_teams(teams)
         self.table = {team: {"Played": 0, "Won": 0, "Drawn": 0, "Lost": 0, "Pd": 0, "Pts": 0} for team in self.teams.keys()}
         self.fixtures = self.generate_fixtures(teams)
@@ -29,10 +30,11 @@ class League():
         for fixture in self.fixtures:
             home_players =  self.teams[fixture[0]]
             away_players = self.teams[fixture[1]]
-            match_engine = MatchEngine(home_players, away_players)
+            round_num = int((fixture_counter/3) + 1)
+            match_engine = MatchEngine(home_players, away_players, round_num, self.name)
             home_score, away_score = match_engine.process_match()
             # print(home_players.team_name, away_players.team_name, home_score, away_score)
-            round_num = int((fixture_counter/3) + 1)
+            
             self.process_table(home_players.team_name, away_players.team_name, home_score, away_score, round_num)
             fixture_counter += 1 
         self.print_table()
@@ -61,7 +63,8 @@ class League():
             self.table[home]["Pts"] += 1 
             self.table[away]["Pts"] += 1
 
-        # result_id = save_result(conn, round_num, home, away, home_score, away_score)
+        # result_id = self.sql.save_result(self.name, round_num, home, away, home_score, away_score)
+        # print(f"Result id: {result_id}")
 
         
 
